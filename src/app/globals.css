@@ -1,15 +1,22 @@
 @import "tailwindcss";
 
+/*
+ * Look: quiet white paper boxes on a soft warm-grey table, with one thin
+ * "string" of colour per subject (inspired by KAKAN's SAVON ENDASORA packaging).
+ * All text colours keep >= 4.5:1 contrast on --page and --surface.
+ */
 :root {
   color-scheme: light;
-  --page: #f9f9f9;
+  --page: #ecebe8;
   --surface: #ffffff;
-  --ink: #191919;
-  --ink-2: #666666;
-  --line: #e7e7e7;
-  --axis: #c2c2c2;
-  --wash: rgba(11, 11, 11, 0.04);
-  --critical: #dc3c3d;
+  --sunken: #f5f4f2;
+  --ink: #2b2b2a; /* 12.5:1 on --page */
+  --ink-2: #636361; /* 5.0:1 on --page, 6.0:1 on --surface */
+  --line: #e2e0dc;
+  --axis: #bdbbb7;
+  --wash: rgba(43, 43, 42, 0.05);
+  --critical: #c23334; /* 5.3:1 on --surface */
+  --shadow: 0 1px 2px rgba(60, 55, 50, 0.05), 0 10px 28px -12px rgba(60, 55, 50, 0.18);
 
   /* Categorical palette, fixed order (validated for colour-vision deficiency). */
   --series-1: #257de0;
@@ -25,14 +32,16 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #0b0b0b;
-    --surface: #191919;
-    --ink: #efefef;
-    --ink-2: #9c9c9c;
-    --line: #303030;
-    --axis: #474747;
+    --page: #161615;
+    --surface: #201f1e;
+    --sunken: #1a1a19;
+    --ink: #ecebe8;
+    --ink-2: #a3a19d; /* 6.4:1 on --surface */
+    --line: #31302e;
+    --axis: #4a4946;
     --wash: rgba(255, 255, 255, 0.06);
-    --critical: #eb6263;
+    --critical: #f07071;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -12px rgba(0, 0, 0, 0.6);
 
     --series-1: #338ced;
     --series-2: #e76624;
@@ -48,10 +57,12 @@
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-line: var(--line);
   --color-wash: var(--wash);
+  --color-critical: var(--critical);
   --font-sans: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
     "Noto Sans JP", "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
 }
@@ -62,17 +73,39 @@ body {
   font-family: var(--font-sans);
 }
 
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 @layer components {
+  /* A white paper box: no border, soft shadow. */
   .card {
-    @apply rounded-2xl border border-line bg-surface p-5;
+    @apply rounded-[10px] bg-surface p-5;
+    box-shadow: var(--shadow);
+  }
+  /* Quiet, spaced-out headings instead of heavy bold. */
+  .heading {
+    @apply text-sm font-medium tracking-[0.12em] text-ink;
+  }
+  /* The thin coloured "string" that identifies a subject. */
+  .string {
+    @apply inline-block h-[3px] w-5 shrink-0 rounded-full;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-ink px-5 py-2 font-medium text-surface transition-opacity hover:opacity-85 disabled:opacity-40;
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-ink px-6 font-medium tracking-[0.06em] text-surface transition-opacity hover:opacity-85 disabled:opacity-40;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-surface px-4 text-sm tracking-[0.04em] text-ink transition-colors hover:bg-sunken disabled:opacity-40;
+    box-shadow: var(--shadow);
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm text-ink-2 hover:bg-wash disabled:opacity-40;
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm text-ink-2 hover:bg-wash disabled:opacity-40;
   }
   .btn-link {
-    @apply rounded px-2 py-1 text-ink-2 underline-offset-2 hover:bg-wash hover:underline;
+    @apply inline-flex min-h-11 items-center rounded-lg px-3 text-sm text-ink-2 hover:bg-wash;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink;
   }
 }

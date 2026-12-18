@@ -73,7 +73,7 @@ export function DailyBars({ sessions, subjects, days, now }: Props) {
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-2">
           {legend.map((s) => (
             <li key={s.id} className="flex items-center gap-1.5">
-              <span className="inline-block size-2.5 rounded-sm" style={{ background: subjectColor(s) }} />
+              <span className="string" style={{ background: subjectColor(s) }} />
               {s.name}
             </li>
           ))}
@@ -204,7 +204,7 @@ export function DailyBars({ sessions, subjects, days, now }: Props) {
               .map((b) => (
                 <div key={b.subject.id} className="flex items-center gap-1.5 text-ink-2">
                   <span
-                    className="inline-block size-2 rounded-sm"
+                    className="string w-3"
                     style={{ background: subjectColor(b.subject) }}
                   />
                   {b.subject.name}

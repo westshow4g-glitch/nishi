@@ -3,6 +3,7 @@
 import { use, useState } from "react";
 import { browser } from "react-dom";
 import { StudyStoreProvider } from "./store";
+import { ToastProvider } from "./toast";
 import { TimerPanel } from "./TimerPanel";
 import { StatsPanel } from "./StatsPanel";
 import { HistoryPanel } from "./HistoryPanel";
@@ -24,29 +25,31 @@ export default function StudyApp() {
 
   return (
     <StudyStoreProvider>
-      <nav className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
-        <div className="mx-auto flex max-w-2xl" role="tablist">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              role="tab"
-              aria-selected={tab === t.id}
-              onClick={() => setTab(t.id)}
-              className={`flex-1 border-b-2 py-3 text-sm ${
-                tab === t.id ? "border-ink font-semibold text-ink" : "border-transparent text-ink-2"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </nav>
-      <main className="mx-auto w-full max-w-2xl flex-1 p-4">
-        {tab === "timer" && <TimerPanel onGoToSubjects={() => setTab("subjects")} />}
-        {tab === "stats" && <StatsPanel />}
-        {tab === "history" && <HistoryPanel />}
-        {tab === "subjects" && <SubjectsPanel />}
-      </main>
+      <ToastProvider>
+        <nav className="sticky top-0 z-20 bg-page/90 backdrop-blur">
+          <div className="mx-auto flex max-w-2xl px-2" role="tablist">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                role="tab"
+                aria-selected={tab === t.id}
+                onClick={() => setTab(t.id)}
+                className={`min-h-12 flex-1 border-b-2 text-sm tracking-[0.1em] ${
+                  tab === t.id ? "border-ink font-medium text-ink" : "border-line text-ink-2"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+        <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-6 pb-24">
+          {tab === "timer" && <TimerPanel onGoToSubjects={() => setTab("subjects")} />}
+          {tab === "stats" && <StatsPanel />}
+          {tab === "history" && <HistoryPanel />}
+          {tab === "subjects" && <SubjectsPanel />}
+        </main>
+      </ToastProvider>
     </StudyStoreProvider>
   );
 }

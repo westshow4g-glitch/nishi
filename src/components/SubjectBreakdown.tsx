@@ -63,7 +63,7 @@ export function SubjectBreakdown({ sessions, subjects, from, to }: Props) {
         </svg>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
           <span className="text-xs text-ink-2">{hovered ? hovered.subject.name : "合計"}</span>
-          <span className="text-lg font-semibold">{formatDuration(hovered ? hovered.ms : total)}</span>
+          <span className="text-lg font-light">{formatDuration(hovered ? hovered.ms : total)}</span>
         </div>
       </div>
 
@@ -86,7 +86,7 @@ export function SubjectBreakdown({ sessions, subjects, from, to }: Props) {
               <td className="py-2 pl-1">
                 <span className="flex items-center gap-2">
                   <span
-                    className="inline-block size-2.5 rounded-sm"
+                    className="string"
                     style={{ background: subjectColor(r.subject) }}
                   />
                   {r.subject.name}

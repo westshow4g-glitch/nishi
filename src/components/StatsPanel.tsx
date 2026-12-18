@@ -22,7 +22,7 @@ function BigDuration({ ms }: { ms: number }) {
   const [h, m] = splitDuration(ms);
   const unit = "text-xs font-normal text-ink-2 sm:text-sm";
   return (
-    <span className="whitespace-nowrap text-xl font-semibold tabular-nums sm:text-3xl">
+    <span className="whitespace-nowrap text-2xl font-light tabular-nums sm:text-3xl">
       {h > 0 && (
         <>
           {h}
@@ -45,13 +45,17 @@ function Segmented<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="inline-flex rounded-lg border border-line p-0.5 text-xs">
+    <div className="inline-flex rounded-lg bg-sunken p-0.5 text-xs">
       {options.map((o) => (
         <button
           key={o.value}
           onClick={() => onChange(o.value)}
           aria-pressed={value === o.value}
-          className={`rounded-md px-3 py-1 ${value === o.value ? "bg-ink text-surface" : "text-ink-2 hover:bg-wash"}`}
+          className={`min-h-11 rounded-md px-3 tracking-[0.06em] ${
+            value === o.value
+              ? "bg-surface font-medium text-ink shadow-sm"
+              : "text-ink-2 hover:bg-wash"
+          }`}
         >
           {o.label}
         </button>
@@ -95,7 +99,7 @@ export function StatsPanel() {
       <div className="grid grid-cols-3 gap-3">
         {tiles.map((t) => (
           <div key={t.label} className="card px-3 py-3 sm:p-5">
-            <div className="text-xs text-ink-2">{t.label}</div>
+            <div className="text-xs tracking-[0.15em] text-ink-2">{t.label}</div>
             <div className="mt-1">
               <BigDuration ms={t.ms} />
             </div>
@@ -105,7 +109,7 @@ export function StatsPanel() {
 
       <section className="card flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <h2 className="font-semibold">日ごとの勉強時間</h2>
+          <h2 className="heading">日ごとの勉強時間</h2>
           <Segmented
             value={days}
             onChange={setDays}
@@ -120,7 +124,7 @@ export function StatsPanel() {
 
       <section className="card flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <h2 className="font-semibold">科目ごとの割合</h2>
+          <h2 className="heading">科目ごとの割合</h2>
           <Segmented
             value={period}
             onChange={setPeriod}

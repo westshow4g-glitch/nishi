@@ -21,8 +21,9 @@ export function SessionForm({ subjects, initial, onSave, onCancel }: Props) {
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!subjectId) return setError("科目を選んでください");
-    if (!date || !startTime || !endTime) return setError("日付と時刻を入れてください");
+    if (!subjectId) return setError("科目が選ばれていません。科目を選んでください。");
+    if (!date || !startTime || !endTime)
+      return setError("日付か時刻が空になっています。すべて入れてください。");
     const start = fromInputs(date, startTime);
     let end = fromInputs(date, endTime);
     // An end time earlier than the start means the session ran past midnight.
@@ -30,7 +31,7 @@ export function SessionForm({ subjects, initial, onSave, onCancel }: Props) {
     onSave({ id: initial.id, subjectId, start, end, memo });
   }
 
-  const field = "w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink";
+  const field = "field";
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-3">
@@ -78,8 +79,12 @@ export function SessionForm({ subjects, initial, onSave, onCancel }: Props) {
           className={field}
         />
       </label>
-      {error && <p className="text-sm text-[var(--critical)]">{error}</p>}
-      <div className="flex justify-end gap-2">
+      {error && (
+        <p role="alert" className="text-sm text-critical">
+          {error}
+        </p>
+      )}
+      <div className="flex justify-end gap-2 pt-2">
         <button type="button" onClick={onCancel} className="btn-ghost">
           キャンセル
         </button>

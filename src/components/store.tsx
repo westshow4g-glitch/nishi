@@ -56,6 +56,8 @@ type Actions = {
   addSession: (session: Omit<Session, "id">) => void;
   updateSession: (session: Session) => void;
   deleteSession: (id: string) => void;
+  /** Puts back a deleted session (for "元に戻す"). */
+  restoreSession: (session: Session) => void;
 };
 
 type Store = { data: StudyData } & Actions;
@@ -139,6 +141,13 @@ export function StudyStoreProvider({ children }: { children: ReactNode }) {
       },
       deleteSession(id) {
         setData((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== id) }));
+      },
+      restoreSession(session) {
+        setData((d) =>
+          d.sessions.some((s) => s.id === session.id)
+            ? d
+            : { ...d, sessions: [...d.sessions, session] },
+        );
       },
     }),
     [],
