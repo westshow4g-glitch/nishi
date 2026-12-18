@@ -1,0 +1,52 @@
+"use client";
+
+import { use, useState } from "react";
+import { browser } from "react-dom";
+import { StudyStoreProvider } from "./store";
+import { TimerPanel } from "./TimerPanel";
+import { StatsPanel } from "./StatsPanel";
+import { HistoryPanel } from "./HistoryPanel";
+import { SubjectsPanel } from "./SubjectsPanel";
+
+type Tab = "timer" | "stats" | "history" | "subjects";
+
+const TABS: { id: Tab; label: string }[] = [
+  { id: "timer", label: "タイマー" },
+  { id: "stats", label: "分析" },
+  { id: "history", label: "履歴" },
+  { id: "subjects", label: "科目" },
+];
+
+export default function StudyApp() {
+  // Records live in this browser's localStorage, so render only in the browser.
+  use(browser("Study records are stored in localStorage."));
+  const [tab, setTab] = useState<Tab>("timer");
+
+  return (
+    <StudyStoreProvider>
+      <nav className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
+        <div className="mx-auto flex max-w-2xl" role="tablist">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => setTab(t.id)}
+              className={`flex-1 border-b-2 py-3 text-sm ${
+                tab === t.id ? "border-ink font-semibold text-ink" : "border-transparent text-ink-2"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </nav>
+      <main className="mx-auto w-full max-w-2xl flex-1 p-4">
+        {tab === "timer" && <TimerPanel onGoToSubjects={() => setTab("subjects")} />}
+        {tab === "stats" && <StatsPanel />}
+        {tab === "history" && <HistoryPanel />}
+        {tab === "subjects" && <SubjectsPanel />}
+      </main>
+    </StudyStoreProvider>
+  );
+}
