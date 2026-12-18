@@ -4,7 +4,7 @@
  * itself: the page, its scripts, styles, fonts and icons. Same-origin GETs only;
  * links to Google Calendar etc. go straight to the network.
  */
-const CACHE = "nishi-app-v1";
+const CACHE = "nishi-app-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

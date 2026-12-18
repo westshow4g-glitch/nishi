@@ -53,7 +53,7 @@ export function TimerPanel({ onGoToSubjects }: { onGoToSubjects: () => void }) {
         <p className="text-sm text-ink-2">記録しました。</p>
         <div className="flex w-full flex-col items-center gap-2 pt-2">
           <a
-            href={googleCalendarUrl(finished, subject)}
+            href={googleCalendarUrl(finished, subject, data.sessions)}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary w-full sm:w-72"

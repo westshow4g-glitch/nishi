@@ -96,7 +96,7 @@ export function HistoryPanel() {
                   )}
                   <div className="-mx-3 flex items-center">
                     <a
-                      href={googleCalendarUrl(s, subject)}
+                      href={googleCalendarUrl(s, subject, data.sessions)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-link"
