@@ -21,11 +21,26 @@ export type RunningTimer = {
   memo: string;
 };
 
+/** A note for one subject. Photos live in IndexedDB (src/lib/photos.ts), keyed by id. */
+export type Memo = {
+  id: string;
+  subjectId: string;
+  body: string;
+  photoIds: string[];
+  /** epoch ms */
+  createdAt: number;
+  /** epoch ms */
+  updatedAt: number;
+};
+
 export type StudyData = {
   subjects: Subject[];
   sessions: Session[];
+  memos: Memo[];
   running: RunningTimer | null;
 };
+
+export const MAX_PHOTOS_PER_MEMO = 12;
 
 export const MAX_SUBJECTS = 8;
 

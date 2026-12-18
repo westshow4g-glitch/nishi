@@ -26,6 +26,7 @@ export function SubjectsPanel() {
       <ul className="flex flex-col gap-2">
         {data.subjects.map((s) => {
           const count = data.sessions.filter((x) => x.subjectId === s.id).length;
+          const memoCount = data.memos.filter((x) => x.subjectId === s.id).length;
           return (
             <li key={s.id} className="flex items-center gap-3">
               <span className="string" style={{ background: subjectColor(s) }} />
@@ -43,9 +44,13 @@ export function SubjectsPanel() {
               />
               <button
                 onClick={() => {
+                  const parts = [
+                    count > 0 && `記録 ${count} 件`,
+                    memoCount > 0 && `メモ ${memoCount} 件（写真も含む）`,
+                  ].filter(Boolean);
                   const msg =
-                    count > 0
-                      ? `「${s.name}」と、その記録 ${count} 件を削除しますか？`
+                    parts.length > 0
+                      ? `「${s.name}」と、その${parts.join("・")}を削除しますか？元に戻せません。`
                       : `「${s.name}」を削除しますか？`;
                   if (confirm(msg)) {
                     deleteSubject(s.id);

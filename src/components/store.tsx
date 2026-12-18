@@ -9,7 +9,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { MAX_SUBJECTS, type Session, type StudyData, type Subject } from "@/lib/types";
+import { removeOrphanPhotos } from "@/lib/photos";
+import { MAX_SUBJECTS, type Memo, type Session, type StudyData, type Subject } from "@/lib/types";
 
 const STORAGE_KEY = "nishi-study-v1";
 
@@ -25,6 +26,7 @@ function defaultData(): StudyData {
       { id: newId(), name: "国語", colorSlot: 2 },
     ],
     sessions: [],
+    memos: [],
     running: null,
   };
 }
@@ -37,6 +39,7 @@ function load(): StudyData {
     return {
       subjects: parsed.subjects ?? [],
       sessions: parsed.sessions ?? [],
+      memos: parsed.memos ?? [],
       running: parsed.running ?? null,
     };
   } catch {
@@ -58,6 +61,9 @@ type Actions = {
   deleteSession: (id: string) => void;
   /** Puts back a deleted session (for "元に戻す"). */
   restoreSession: (session: Session) => void;
+  /** Adds the memo, or replaces the one with the same id. */
+  saveMemo: (memo: Memo) => void;
+  deleteMemo: (id: string) => void;
 };
 
 type Store = { data: StudyData } & Actions;
@@ -73,6 +79,12 @@ export function StudyStoreProvider({ children }: { children: ReactNode }) {
     dataRef.current = data;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   }, [data]);
+
+  // Once per visit, free the space of photos that no memo uses any more.
+  useEffect(() => {
+    const inUse = new Set(dataRef.current.memos.flatMap((m) => m.photoIds));
+    removeOrphanPhotos(inUse).catch(() => {});
+  }, []);
 
   // Keep several open tabs in step.
   useEffect(() => {
@@ -105,6 +117,7 @@ export function StudyStoreProvider({ children }: { children: ReactNode }) {
         setData((d) => ({
           subjects: d.subjects.filter((s) => s.id !== id),
           sessions: d.sessions.filter((s) => s.subjectId !== id),
+          memos: d.memos.filter((m) => m.subjectId !== id),
           running: d.running?.subjectId === id ? null : d.running,
         }));
       },
@@ -148,6 +161,17 @@ export function StudyStoreProvider({ children }: { children: ReactNode }) {
             ? d
             : { ...d, sessions: [...d.sessions, session] },
         );
+      },
+      saveMemo(memo) {
+        setData((d) => ({
+          ...d,
+          memos: d.memos.some((m) => m.id === memo.id)
+            ? d.memos.map((m) => (m.id === memo.id ? memo : m))
+            : [...d.memos, memo],
+        }));
+      },
+      deleteMemo(id) {
+        setData((d) => ({ ...d, memos: d.memos.filter((m) => m.id !== id) }));
       },
     }),
     [],

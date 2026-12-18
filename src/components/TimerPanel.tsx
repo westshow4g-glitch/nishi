@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useNow, useStudyStore } from "./store";
+import { SubjectChips } from "./SubjectChips";
 import { subjectColor, type Session } from "@/lib/types";
 import { addDays, formatClock, formatDuration, startOfDay, totalIn } from "@/lib/time";
 import { googleCalendarUrl } from "@/lib/gcal";
@@ -121,27 +122,7 @@ export function TimerPanel({ onGoToSubjects }: { onGoToSubjects: () => void }) {
   return (
     <section className="card flex flex-col items-center gap-6 py-8">
       <h2 className="heading">何を勉強しますか？</h2>
-      <div className="flex flex-wrap justify-center gap-2" role="radiogroup" aria-label="科目">
-        {data.subjects.map((s) => {
-          const active = s.id === selectedId;
-          return (
-            <button
-              key={s.id}
-              role="radio"
-              aria-checked={active}
-              onClick={() => setPicked(s.id)}
-              className={`flex min-h-11 items-center gap-2 rounded-lg border px-4 text-sm tracking-[0.06em] transition-colors ${
-                active
-                  ? "border-ink bg-surface font-medium text-ink"
-                  : "border-line bg-sunken text-ink-2 hover:bg-wash"
-              }`}
-            >
-              <span className="string" style={{ background: subjectColor(s) }} />
-              {s.name}
-            </button>
-          );
-        })}
-      </div>
+      <SubjectChips subjects={data.subjects} selectedId={selectedId} onSelect={setPicked} />
       <div className="text-6xl font-extralight tracking-wider text-ink-2 sm:text-7xl">
         00:00:00
       </div>
