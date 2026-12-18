@@ -1,17 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Noto_Sans_JP } from "next/font/google";
+import { Azeret_Mono, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 
 /*
  * Typography after UNIVERSAL VERNACULAR (uvwork.xyz): a monospaced face for
- * Latin letters and digits (they use the paid ABC Favorit Mono; DM Mono is
- * a free, close substitute, slashed zero included) with Noto
- * Sans JP for Japanese.
+ * Latin letters and digits (they use the paid ABC Favorit Mono; the owner
+ * chose the free Azeret Mono) with Noto Sans JP for Japanese.
  * next/font self-hosts both, so the browser never contacts Google.
  */
-const mono = DM_Mono({
+// A variable font: one file covers every weight the UI uses (200–500).
+const mono = Azeret_Mono({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
   variable: "--font-latin",
   display: "swap",
 });
