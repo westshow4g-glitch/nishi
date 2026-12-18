@@ -84,7 +84,7 @@ export default function StudyApp() {
                   aria-selected={active}
                   tabIndex={active ? 0 : -1}
                   onClick={() => setTab(t.id)}
-                  className={`relative -mb-[2px] min-h-12 flex-1 text-sm tracking-[0.08em] ${
+                  className={`relative -mb-[2px] min-h-12 flex-1 text-sm tracking-[0.08em] active:bg-wash ${
                     active ? "font-medium text-ink" : "text-ink-2"
                   }`}
                 >

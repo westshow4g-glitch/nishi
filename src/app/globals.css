@@ -103,47 +103,41 @@ body {
 }
 ::view-transition-group(.tab-indicator) {
   z-index: 101;
-  animation-duration: 240ms;
+  animation-duration: 220ms;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
+/* The old screen leaves at once (fast from the first frame); the new one comes in without waiting. */
 ::view-transition-old(.tab-forward) {
-  --slide-offset: -40px;
-  animation:
-    120ms ease-in both tab-fade reverse,
-    240ms cubic-bezier(0.2, 0, 0, 1) both tab-slide reverse;
+  --slide-offset: -24px;
+  animation: 100ms ease-out both tab-out;
 }
 ::view-transition-new(.tab-forward) {
   --slide-offset: 40px;
-  animation:
-    160ms ease-out 80ms both tab-fade,
-    240ms cubic-bezier(0.2, 0, 0, 1) both tab-slide;
+  animation: 220ms cubic-bezier(0.2, 0, 0, 1) both tab-in;
 }
 ::view-transition-old(.tab-back) {
-  --slide-offset: 40px;
-  animation:
-    120ms ease-in both tab-fade reverse,
-    240ms cubic-bezier(0.2, 0, 0, 1) both tab-slide reverse;
+  --slide-offset: 24px;
+  animation: 100ms ease-out both tab-out;
 }
 ::view-transition-new(.tab-back) {
   --slide-offset: -40px;
-  animation:
-    160ms ease-out 80ms both tab-fade,
-    240ms cubic-bezier(0.2, 0, 0, 1) both tab-slide;
+  animation: 220ms cubic-bezier(0.2, 0, 0, 1) both tab-in;
 }
-@keyframes tab-fade {
-  from {
-    opacity: 0;
-  }
+/* The rest of the page does not change, so skip the browser's default crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+@keyframes tab-out {
   to {
-    opacity: 1;
-  }
-}
-@keyframes tab-slide {
-  from {
+    opacity: 0;
     translate: var(--slide-offset);
   }
-  to {
-    translate: 0;
+}
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    translate: var(--slide-offset);
   }
 }
 /* Device set to reduce motion: switch instantly, as before. */
