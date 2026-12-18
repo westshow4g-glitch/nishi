@@ -63,14 +63,19 @@
   --color-line: var(--line);
   --color-wash: var(--wash);
   --color-critical: var(--critical);
-  --font-sans: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
-    "Noto Sans JP", "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
+  /* Latin letters and digits in the monospace face, Japanese falls through to Noto Sans JP. */
+  --font-sans: var(--font-latin), var(--font-jp), "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-mono: var(--font-latin), ui-monospace, monospace;
 }
 
 body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
+  /* Small, even, slightly spaced text, like uvwork.xyz (15px / 0.5px). */
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
 }
 
 :focus-visible {

@@ -22,7 +22,7 @@ function BigDuration({ ms }: { ms: number }) {
   const [h, m] = splitDuration(ms);
   const unit = "text-xs font-normal text-ink-2 sm:text-sm";
   return (
-    <span className="whitespace-nowrap text-2xl font-light tabular-nums sm:text-3xl">
+    <span className="whitespace-nowrap text-2xl font-light sm:text-3xl">
       {h > 0 && (
         <>
           {h}

@@ -92,8 +92,8 @@ export function SubjectBreakdown({ sessions, subjects, from, to }: Props) {
                   {r.subject.name}
                 </span>
               </td>
-              <td className="py-2 text-right tabular-nums">{formatDuration(r.ms)}</td>
-              <td className="w-14 py-2 pr-1 text-right tabular-nums text-ink-2">
+              <td className="py-2 text-right">{formatDuration(r.ms)}</td>
+              <td className="w-14 py-2 pr-1 text-right text-ink-2">
                 {Math.round((r.ms / total) * 100)}%
               </td>
             </tr>

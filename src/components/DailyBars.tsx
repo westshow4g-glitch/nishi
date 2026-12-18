@@ -96,7 +96,7 @@ export function DailyBars({ sessions, subjects, days, now }: Props) {
                 y={y(t)}
                 textAnchor="end"
                 dominantBaseline="middle"
-                className="fill-ink-2 text-[11px] tabular-nums"
+                className="fill-ink-2 text-[11px]"
               >
                 {tickLabel(t)}
               </text>
@@ -208,7 +208,7 @@ export function DailyBars({ sessions, subjects, days, now }: Props) {
                     style={{ background: subjectColor(b.subject) }}
                   />
                   {b.subject.name}
-                  <span className="ml-auto pl-3 tabular-nums">{formatDuration(b.ms)}</span>
+                  <span className="ml-auto pl-3">{formatDuration(b.ms)}</span>
                 </div>
               ))}
           </div>

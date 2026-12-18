@@ -75,7 +75,7 @@ export function HistoryPanel() {
         <div key={g.day} className="card p-0">
           <div className="flex justify-between px-5 pt-4 pb-2 text-sm text-ink-2">
             <span className="tracking-[0.08em]">{formatDate(g.day)}</span>
-            <span className="tabular-nums">
+            <span>
               {formatDuration(g.items.reduce((sum, s) => sum + (s.end - s.start), 0))}
             </span>
           </div>
@@ -87,7 +87,7 @@ export function HistoryPanel() {
                   <div className="flex items-center gap-3">
                     <span className="string" style={{ background: subjectColor(subject) }} />
                     <span className="font-medium">{subject?.name ?? "（削除された科目）"}</span>
-                    <span className="ml-auto text-sm tabular-nums text-ink-2">
+                    <span className="ml-auto text-sm text-ink-2">
                       {formatTime(s.start)}–{formatTime(s.end)}・{formatDuration(s.end - s.start)}
                     </span>
                   </div>

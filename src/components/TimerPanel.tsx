@@ -80,7 +80,7 @@ export function TimerPanel({ onGoToSubjects }: { onGoToSubjects: () => void }) {
         <p className="text-sm tracking-[0.15em] text-ink-2">
           {runningSubject?.name ?? "（削除された科目）"} を勉強中
         </p>
-        <div className="text-6xl font-extralight tabular-nums tracking-wider sm:text-7xl">
+        <div className="text-6xl font-extralight tracking-wider sm:text-7xl">
           {formatClock(now - running.start)}
         </div>
         <label className="flex w-full flex-col gap-1 text-xs text-ink-2">
@@ -142,7 +142,7 @@ export function TimerPanel({ onGoToSubjects }: { onGoToSubjects: () => void }) {
           );
         })}
       </div>
-      <div className="text-6xl font-extralight tabular-nums tracking-wider text-ink-2 sm:text-7xl">
+      <div className="text-6xl font-extralight tracking-wider text-ink-2 sm:text-7xl">
         00:00:00
       </div>
       <button
