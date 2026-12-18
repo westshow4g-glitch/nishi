@@ -27,6 +27,9 @@ const notoJp = Noto_Sans_JP({
 export const metadata: Metadata = {
   title: "勉強時間トラッカー",
   description: "勉強時間を記録して、グラフで振り返るアプリ",
+  applicationName: "勉強時間トラッカー",
+  // Opens full-screen, without Safari's bars, when started from the iPhone home screen.
+  appleWebApp: { title: "勉強時間", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

@@ -9,6 +9,7 @@ import { StatsPanel } from "./StatsPanel";
 import { HistoryPanel } from "./HistoryPanel";
 import { SubjectsPanel } from "./SubjectsPanel";
 import { MemoPanel } from "./MemoPanel";
+import { InstallGuide, usePwaSetup } from "./InstallGuide";
 
 type Tab = "timer" | "memos" | "stats" | "history" | "subjects";
 
@@ -24,6 +25,7 @@ export default function StudyApp() {
   // Records live in this browser's localStorage, so render only in the browser.
   use(browser("Study records are stored in localStorage."));
   const [tab, setTab] = useState<Tab>("timer");
+  usePwaSetup();
 
   return (
     <StudyStoreProvider>
@@ -46,11 +48,21 @@ export default function StudyApp() {
           </div>
         </nav>
         <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-6 pb-24">
-          {tab === "timer" && <TimerPanel onGoToSubjects={() => setTab("subjects")} />}
+          {tab === "timer" && (
+            <div className="flex flex-col gap-5">
+              <TimerPanel onGoToSubjects={() => setTab("subjects")} />
+              <InstallGuide />
+            </div>
+          )}
           {tab === "memos" && <MemoPanel onGoToSubjects={() => setTab("subjects")} />}
           {tab === "stats" && <StatsPanel />}
           {tab === "history" && <HistoryPanel />}
-          {tab === "subjects" && <SubjectsPanel />}
+          {tab === "subjects" && (
+            <div className="flex flex-col gap-5">
+              <SubjectsPanel />
+              <InstallGuide dismissible={false} />
+            </div>
+          )}
         </main>
       </ToastProvider>
     </StudyStoreProvider>
